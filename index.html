@@ -103,7 +103,7 @@
   .li small { color: var(--muted); font-size: 15px; }
   .li .p { font-family: "Sora"; font-weight: 700; font-size: 19px; white-space: nowrap; }
   .li.total { border-bottom: 0; border-top: 2px solid var(--lemon); margin-top: -1px; }
-  .li.total b { font-size: 22px; } .li.total .p { color: var(--lemon); font-size: 24px; font-weight: 800; }
+  .li.total b { font-size: 22px; } .li.total .p { color: var(--lemon); font-size: 30px; font-weight: 800; }
 
   /* Targets */
   .targets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
@@ -120,6 +120,23 @@
   .toast b { display: block; font-family: "Sora"; font-size: 26px; margin: 8px 0; }
   .toast span { font-size: 15px; color: #3b4a60; }
 
+  /* Solve + gets */
+  .fixes { margin-top: 36px; display: grid; gap: 12px; }
+  .fix { display: grid; grid-template-columns: 1fr 44px 1.25fr; align-items: center; gap: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 26px; }
+  .fix .pb { color: var(--muted); font-size: 16.5px; }
+  .fix .pb::before { content: "Today"; display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #ff7a7a; margin-bottom: 4px; }
+  .fix .ar { width: 44px; height: 44px; border-radius: 50%; background: rgba(223,255,60,.12); color: var(--lemon); display: grid; place-items: center; font-weight: 800; font-size: 20px; }
+  .fix .sv { font-weight: 600; font-size: 16.5px; }
+  .fix .sv::before { content: "With us"; display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--lemon); margin-bottom: 4px; }
+  .gets { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; list-style: none; }
+  .gets li { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px 18px 56px; position: relative; font-weight: 500; }
+  .gets li::before { content: "✓"; position: absolute; left: 18px; top: 16px; width: 26px; height: 26px; border-radius: 50%; background: var(--lemon); color: #0b0f17; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+  .gets li small { display: block; color: var(--muted); font-weight: 400; font-size: 14.5px; margin-top: 2px; }
+  .promise { margin-top: 36px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .promise .card { padding: 24px; border-color: rgba(30,143,255,.35); background: linear-gradient(180deg, rgba(30,143,255,.10), rgba(18,28,46,1)); }
+  .promise h3 { font-size: 18px; margin-bottom: 8px; }
+  .promise p { font-size: 15px; }
+
   /* CTA */
   .cta { background: var(--lemon); color: #0b0f17; border-radius: 30px; padding: 56px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
   .cta h2 { margin: 0 0 14px; }
@@ -135,6 +152,8 @@
     .top nav { display: none; }
     .today, .targets, .proof, .menu { grid-template-columns: 1fr; }
     .goals, .adgrid, .cta { grid-template-columns: 1fr; }
+    .gets { grid-template-columns: 1fr 1fr; } .promise { grid-template-columns: 1fr 1fr; }
+    .fix { grid-template-columns: 1fr; gap: 10px; } .fix .ar { transform: rotate(90deg); width: 34px; height: 34px; }
     .tl { grid-template-columns: 1fr 1fr; row-gap: 26px; } .tl::before { display: none; }
     section { padding: 72px 0; }
     .cta { padding: 34px 26px; gap: 28px; }
@@ -148,6 +167,7 @@
     .tl { grid-template-columns: 1fr; }
     .pkg { padding: 4px 20px; }
     .li { flex-direction: column; gap: 6px; }
+    .gets, .promise { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -155,7 +175,7 @@
 
 <div class="top"><div class="wrap">
   <div class="g"><img src="assets/geeks-logo.png" alt="Geeks2all" /></div>
-  <nav><a href="#growth">Growth areas</a><a href="#content">Content</a><a href="#partner">Partner support</a><a href="#package">Package</a></nav>
+  <nav><a href="#growth">Growth areas</a><a href="#content">Content</a><a href="#partner">Partner support</a><a href="#package">Package</a><a href="#gets">What you get</a></nav>
   <a class="btn" href="#meet">Let's meet</a>
 </div></div>
 
@@ -244,6 +264,22 @@
   </div>
 </section>
 
+<section id="solve">
+  <div class="wrap">
+    <p class="eyebrow">Real problems, real fixes</p>
+    <h2>What changes for Geeks2all.</h2>
+    <p class="lede">Every part of this plan answers a problem you deal with today.</p>
+    <div class="fixes">
+      <div class="fix"><div class="pb">Much of the work comes in under someone else's name.</div><div class="ar">→</div><div class="sv">Customers find and book Geeks2all directly, through your own website, ads and content.</div></div>
+      <div class="fix"><div class="pb">People searching nearby or asking AI find other companies first.</div><div class="ar">→</div><div class="sv">A full page for every service, a strong Maps profile and AI search visibility put you in front.</div></div>
+      <div class="fix"><div class="pb">Calls get missed when the team is on a job or after hours.</div><div class="ar">→</div><div class="sv">Yesko answers every call, books the job and texts back, day and night.</div></div>
+      <div class="fix"><div class="pb">No time to post, film or run ads.</div><div class="ar">→</div><div class="sv">You send clips from jobs. We make the reels and posts and run the ads.</div></div>
+      <div class="fix"><div class="pb">Hard to tell which marketing actually brings jobs.</div><div class="ar">→</div><div class="sv">A live dashboard shows the cost of every booked job. We cut what doesn't work.</div></div>
+      <div class="fix"><div class="pb">More jobs means more admin for a small team.</div><div class="ar">→</div><div class="sv">A CRM and HRM handle customers, rosters, hiring and dispatch.</div></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <p class="eyebrow">Your first 90 days</p>
@@ -260,15 +296,17 @@
 <section id="package">
   <div class="wrap">
     <p class="eyebrow">Your custom package</p>
-    <h2>Built for Geeks2all, around what you need.</h2>
+    <h2>Built for Geeks2all, priced line by line.</h2>
     <div class="pkg">
-      <div class="li"><div><b>Lead machine</b><small>Website and service pages, Maps, AI search, Google and Meta ads, Yesko AI receptionist, follow-ups, dashboard, monthly testing</small></div><div class="p">Included</div></div>
-      <div class="li"><div><b>Content engine</b><small>3 reels and 7 static posts every week, from your footage plus AI</small></div><div class="p">Included</div></div>
-      <div class="li"><div><b>CRM and HRM</b><small>Set up for an IT repair team, shaped after a 30-minute walkthrough of how you work</small></div><div class="p">Your choice</div></div>
-      <div class="li"><div><b>Anything else you need</b><small>Any support from the partner menu, added when it suits you</small></div><div class="p">Your choice</div></div>
-      <div class="li"><div><b>Ad spend</b><small>Paid straight to Google and Meta, so you always control the budget</small></div><div class="p">You set it</div></div>
-      <div class="li total"><div><b>Pricing</b><small>We'll walk through the numbers together at our meeting, built around what you choose.</small></div><div class="p">At the meeting</div></div>
+      <div class="li"><div><b>Lead machine</b><small>Website and service pages, Maps, AI search, Google and Meta ads, Yesko AI receptionist, follow-ups, dashboard, monthly testing</small></div><div class="p">A$990 / mo</div></div>
+      <div class="li"><div><b>Content engine</b><small>3 reels and 7 static posts every week, from your footage plus AI</small></div><div class="p">A$750 / mo</div></div>
+      <div class="li"><div><b>CRM and HRM</b><small>Set up for an IT repair team, priced after a 30-minute walkthrough of how you work</small></div><div class="p">Quoted on scope</div></div>
+      <div class="li"><div><b>Anything else you need</b><small>Any support from the partner menu, added when it suits you</small></div><div class="p">Quoted on scope</div></div>
+      <div class="li"><div><b>One-off set-up</b><small>Website rebuild, tracking, Yesko and ad accounts</small></div><div class="p">A$990</div></div>
+      <div class="li"><div><b>Ad spend</b><small>Paid straight to Google and Meta, about A$30–50 a day to start. You always control it.</small></div><div class="p">~A$900–1,500 / mo</div></div>
+      <div class="li total"><div><b>Monthly with us</b><small>Lead machine + content engine, plus anything else once scoped</small></div><div class="p">A$1,740 / mo</div></div>
     </div>
+    <p class="note">Draft prices, AUD, excluding GST. Ad spend is separate and goes directly to the platforms.</p>
   </div>
 </section>
 
@@ -282,6 +320,34 @@
       <div class="card"><div class="big">~100 / month</div><p>Booked jobs from your own customers, the 12-month goal.</p></div>
     </div>
     <p class="note">Targets, not guarantees. Results depend on ad spend, capacity and the market; the dashboard shows the real numbers every month.</p>
+  </div>
+</section>
+
+<section id="gets">
+  <div class="wrap">
+    <p class="eyebrow l">In the end, here's what you get</p>
+    <h2>Everything Geeks2all gets, in one place.</h2>
+    <ul class="gets">
+      <li>A new website<small>With a full, detailed page for every service you offer</small></li>
+      <li>Found on Google, Maps and AI<small>Profile cleaned up, pages built to rank and to be quoted by AI</small></li>
+      <li>Google and Meta ads<small>Tested every month; the budget goes to what books jobs</small></li>
+      <li>12 reels and about 30 posts a month<small>Made and edited for you from your job footage plus AI</small></li>
+      <li>Yesko on your 1300 number<small>Every call answered, booked and followed up, day and night</small></li>
+      <li>Follow-ups that run themselves<small>Missed-call texts, reminders and review requests</small></li>
+      <li>CRM and HRM for your team<small>Customers, jobs, rosters and hiring in one system, once scoped</small></li>
+      <li>A live dashboard<small>Calls, bookings and cost per booked job, any time</small></li>
+      <li>A partner in Adelaide<small>Monthly planning sessions and guidance on where the market is going</small></li>
+    </ul>
+
+    <p class="eyebrow" style="margin-top:72px">Our commitments to you</p>
+    <h2>How you'll know it's working.</h2>
+    <div class="promise">
+      <div class="card"><h3>You see every dollar</h3><p>The dashboard shows calls, bookings and cost per booked job, not just clicks.</p></div>
+      <div class="card"><h3>Your ad money stays yours</h3><p>Ad spend is paid straight to Google and Meta. You set the budget.</p></div>
+      <div class="card"><h3>Tested before scaled</h3><p>New ads run side by side. Only the ones that book jobs get more budget.</p></div>
+      <div class="card"><h3>Day-90 review together</h3><p>We sit down with the real numbers and agree the next step with you.</p></div>
+      <div class="card"><h3>Local and reachable</h3><p>We're in Adelaide. When you need us, we can meet face to face.</p></div>
+    </div>
   </div>
 </section>
 
