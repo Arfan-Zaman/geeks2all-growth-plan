@@ -74,8 +74,11 @@
 
   /* Ads */
   .adsec { background: linear-gradient(180deg, rgba(13,31,60,.0), rgba(13,31,60,.55) 30%, rgba(13,31,60,.55) 70%, rgba(13,31,60,0)); }
-  .adgrid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
-  .ads { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .adgrid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+  .adtext { display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 56px; align-items: end; }
+  .adtext > :not(.week) { grid-column: 1; }
+  .adtext .week { grid-column: 2; grid-row: 1 / span 3; align-self: end; margin: 0; }
+  .ads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
   .ad { background: #000; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 3px var(--lemon), 0 0 50px rgba(223,255,60,.2); aspect-ratio: 9/16; }
   .ad video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .adcap { font-size: 14px; color: var(--muted); margin-top: 10px; }
@@ -159,6 +162,8 @@
     .today, .targets, .proof, .menu { grid-template-columns: 1fr; }
     .goals, .adgrid, .cta { grid-template-columns: 1fr; }
     .gets { grid-template-columns: 1fr 1fr; } .promise { grid-template-columns: 1fr 1fr; }
+    .ads { grid-template-columns: 1fr 1fr; }
+    .adtext { grid-template-columns: 1fr; } .adtext .week { grid-column: 1; grid-row: auto; margin-top: 24px; }
     .fix { grid-template-columns: 1fr; gap: 10px; } .fix .ar { transform: rotate(90deg); width: 34px; height: 34px; }
     .tl { grid-template-columns: 1fr 1fr; row-gap: 26px; } .tl::before { display: none; }
     section { padding: 72px 0; }
@@ -233,8 +238,8 @@
 
 <section id="content" class="adsec">
   <div class="wrap adgrid">
-    <div>
-      <p class="eyebrow l">Made for Geeks2all already</p>
+    <div class="adtext">
+      <p class="eyebrow l">4 ads made for Geeks2all already</p>
       <h2>Every week: 3 reels and 7 posts, made for you.</h2>
       <p class="lede">We create and edit everything from your job footage plus AI: fixes, before-and-afters, tips, offers and reviews. We test them, then put the budget behind the ones that book jobs.</p>
       <div class="week" aria-label="A typical week of content">
@@ -251,8 +256,10 @@
       <div class="ads">
         <div><div class="ad"><video src="assets/ad-1-rescue.mp4" poster="assets/ad-1-rescue.jpg" controls playsinline preload="none"></video></div><p class="adcap"><b>"9 pm rescue"</b>For home customers</p></div>
         <div><div class="ad"><video src="assets/ad-2-acrobatic-cafe.mp4" poster="assets/ad-2-acrobatic-cafe.jpg" controls playsinline preload="none"></video></div><p class="adcap"><b>"Back in business"</b>For small businesses</p></div>
+        <div><div class="ad"><video src="assets/ad-3-slow-laptop.mp4" poster="assets/ad-3-slow-laptop.jpg" controls playsinline preload="none"></video></div><p class="adcap"><b>"We fix it all"</b>Motion ad · home customers</p></div>
+        <div><div class="ad"><video src="assets/ad-4-ask-ai.mp4" poster="assets/ad-4-ask-ai.jpg" controls playsinline preload="none"></video></div><p class="adcap"><b>"Ask AI"</b>Motion ad · found in AI search</p></div>
       </div>
-      <p class="note">Tap to play, with sound. On a phone, swipe for the second ad. Both are AI-animated dramatisations, not real jobs.</p>
+      <p class="note">Four ads, made for Geeks2all already. Tap to play, with sound; on a phone, swipe for more. The two animated stories are AI dramatisations, not real jobs.</p>
     </div>
   </div>
 </section>
