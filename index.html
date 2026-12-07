@@ -8,6 +8,8 @@
 <meta name="description" content="A growth plan prepared for Geeks2all by Neboolyte." />
 <meta property="og:title" content="Geeks2all · Growth Plan" />
 <meta property="og:description" content="Where Geeks2all can grow, and how we help. Prepared by Neboolyte." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<meta name="theme-color" content="#0b0f17" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -26,6 +28,7 @@
   .eyebrow.l { color: var(--lemon); }
   .lede { color: var(--muted); font-size: 19px; max-width: 60ch; }
   section { padding: 96px 0; scroll-margin-top: 40px; }
+  @media (max-width: 960px) { section { scroll-margin-top: 100px; } }
   .note { font-size: 14px; color: var(--muted); margin-top: 18px; }
 
   /* Nav */
@@ -80,7 +83,7 @@
   .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 26px 0 10px; }
   .day { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; text-align: center; font-size: 12.5px; }
   .day b { display: block; font-size: 13px; margin-bottom: 6px; }
-  .day i { display: block; border-radius: 7px; padding: 4px 0; margin-top: 4px; font-style: normal; font-weight: 700; font-size: 11.5px; }
+  .day i { display: block; border-radius: 7px; padding: 4px 0; margin-top: 4px; font-style: normal; font-weight: 700; font-size: 12.5px; }
   .day i.r { background: var(--lemon); color: #0b0f17; } .day i.s { background: #1b2a45; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
 
   /* Partner menu */
@@ -149,7 +152,10 @@
   footer img { height: 18px; opacity: .8; }
 
   @media (max-width: 960px) {
-    .top nav { display: none; }
+    .top .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; row-gap: 8px; }
+    .top nav { order: 3; width: 100%; overflow-x: auto; gap: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .top nav::-webkit-scrollbar { display: none; }
+    .top nav a { flex: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 13.5px; }
     .today, .targets, .proof, .menu { grid-template-columns: 1fr; }
     .goals, .adgrid, .cta { grid-template-columns: 1fr; }
     .gets { grid-template-columns: 1fr 1fr; } .promise { grid-template-columns: 1fr 1fr; }
@@ -168,6 +174,9 @@
     .pkg { padding: 4px 20px; }
     .li { flex-direction: column; gap: 6px; }
     .gets, .promise { grid-template-columns: 1fr; }
+    .ads { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 6px 10px; scroll-padding-left: 6px; scrollbar-width: none; }
+    .ads::-webkit-scrollbar { display: none; }
+    .ads > div { scroll-snap-align: start; }
   }
 </style>
 </head>
@@ -243,7 +252,7 @@
         <div><div class="ad"><video src="assets/ad-1-rescue.mp4" poster="assets/ad-1-rescue.jpg" controls playsinline preload="none"></video></div><p class="adcap"><b>"9 pm rescue"</b>For home customers</p></div>
         <div><div class="ad"><video src="assets/ad-2-acrobatic-cafe.mp4" poster="assets/ad-2-acrobatic-cafe.jpg" controls playsinline preload="none"></video></div><p class="adcap"><b>"Back in business"</b>For small businesses</p></div>
       </div>
-      <p class="note">Tap to play, with sound. Both are AI-animated dramatisations, not real jobs.</p>
+      <p class="note">Tap to play, with sound. On a phone, swipe for the second ad. Both are AI-animated dramatisations, not real jobs.</p>
     </div>
   </div>
 </section>
