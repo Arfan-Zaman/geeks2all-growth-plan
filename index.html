@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Geeks2all · Growth Plan</title>
+<meta name="description" content="A growth plan prepared for Geeks2all by Neboolyte." />
+<meta property="og:title" content="Geeks2all · Growth Plan" />
+<meta property="og:description" content="Where Geeks2all can grow, and how we help. Prepared by Neboolyte." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#0b0f17; --bg2:#0f1726; --panel:#121c2e; --line:rgba(255,255,255,.10); --ink:#f2f5f9; --muted:#a3aec0; --lemon:#dfff3c; --navy:#0d1f3c; --g2a:#1e8fff; color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  html, body { background: var(--bg); color: var(--ink); }
+  body { font-family: "Inter", system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img, video { max-width: 100%; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: "Sora", sans-serif; letter-spacing: -0.025em; line-height: 1.08; }
+  h2 { font-size: clamp(30px, 4.2vw, 50px); margin-bottom: 14px; max-width: 22ch; }
+  h3 { font-size: 22px; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--g2a); margin-bottom: 14px; }
+  .eyebrow.l { color: var(--lemon); }
+  .lede { color: var(--muted); font-size: 19px; max-width: 60ch; }
+  section { padding: 96px 0; scroll-margin-top: 40px; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 18px; }
+
+  /* Nav */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(11,15,23,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .top .g { background: #fff; border-radius: 10px; padding: 5px 10px; display: flex; }
+  .top .g img { height: 28px; display: block; }
+  .top nav { display: flex; gap: 22px; font-size: 14.5px; font-weight: 500; }
+  .top nav a { color: var(--muted); text-decoration: none; }
+  .top nav a:hover { color: var(--ink); }
+  .top .btn { background: var(--lemon); color: #0b0f17; font-weight: 700; font-size: 14px; padding: 9px 16px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+
+  /* Hero */
+  .hero { padding: 90px 0 100px; background: radial-gradient(900px 600px at 80% 10%, #163266 0%, rgba(11,15,23,0) 62%), radial-gradient(700px 500px at 0% 100%, #0c2148 0%, rgba(11,15,23,0) 70%); }
+  .hero .eyebrow { color: var(--lemon); }
+  .hero h1 { font-size: clamp(44px, 7.4vw, 92px); font-weight: 800; letter-spacing: -0.04em; max-width: 13ch; margin-bottom: 24px; }
+  .hero h1 em { font-style: normal; color: var(--g2a); }
+  .hero .lede { font-size: clamp(18px, 1.6vw, 21px); }
+  .facts { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 40px; }
+  .fact { background: rgba(18,28,46,.8); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; min-width: 220px; flex: 1 1 220px; max-width: 300px; }
+  .fact b { display: block; font-family: "Sora"; font-size: 28px; color: var(--lemon); line-height: 1.2; }
+  .fact span { font-size: 15px; color: var(--muted); }
+  .by { margin-top: 44px; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; }
+  .by img { height: 20px; }
+
+  /* Today */
+  .today { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 30px; }
+  .card .n { font-family: "Sora"; font-weight: 700; color: var(--g2a); font-size: 15px; margin-bottom: 12px; }
+  .card h3 { margin-bottom: 10px; }
+  .card p { color: var(--muted); }
+
+  /* Goals */
+  .goals { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 40px; }
+  .goal { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+  .goal .hd { display: flex; align-items: center; gap: 14px; }
+  .goal .num { width: 46px; height: 46px; flex: none; border-radius: 13px; background: var(--g2a); display: grid; place-items: center; font-family: "Sora"; font-weight: 700; font-size: 20px; }
+  .goal h3 { font-size: 26px; }
+  .goal > p { color: var(--muted); }
+  .hw { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--lemon); margin-top: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+  .chips li { font-size: 14.5px; font-weight: 500; padding: 7px 14px; border-radius: 999px; background: rgba(223,255,60,.08); border: 1px solid rgba(223,255,60,.35); }
+
+  /* Ads */
+  .adsec { background: linear-gradient(180deg, rgba(13,31,60,.0), rgba(13,31,60,.55) 30%, rgba(13,31,60,.55) 70%, rgba(13,31,60,0)); }
+  .adgrid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .ads { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ad { background: #000; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 3px var(--lemon), 0 0 50px rgba(223,255,60,.2); aspect-ratio: 9/16; }
+  .ad video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .adcap { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  .adcap b { color: var(--ink); display: block; font-size: 15px; }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 26px 0 10px; }
+  .day { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; text-align: center; font-size: 12.5px; }
+  .day b { display: block; font-size: 13px; margin-bottom: 6px; }
+  .day i { display: block; border-radius: 7px; padding: 4px 0; margin-top: 4px; font-style: normal; font-weight: 700; font-size: 11.5px; }
+  .day i.r { background: var(--lemon); color: #0b0f17; } .day i.s { background: #1b2a45; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+
+  /* Partner menu */
+  .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+  .menu .card h3 { margin-bottom: 16px; font-size: 21px; }
+
+  /* Timeline */
+  .tl { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 40px; position: relative; }
+  .tl::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 3px; background: linear-gradient(90deg, var(--g2a), var(--lemon)); }
+  .ph { padding: 38px 20px 0 0; position: relative; }
+  .ph::before { content: ""; position: absolute; top: 4px; left: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--bg); border: 3px solid var(--lemon); }
+  .ph .w { font-size: 12.5px; font-weight: 700; color: var(--lemon); letter-spacing: .1em; text-transform: uppercase; }
+  .ph h3 { font-size: 20px; margin: 6px 0 8px; }
+  .ph p { font-size: 15.5px; color: var(--muted); }
+
+  /* Package */
+  .pkg { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 8px 30px; margin-top: 36px; }
+  .li { display: flex; justify-content: space-between; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .li b { font-family: "Sora"; font-size: 19px; font-weight: 600; display: block; }
+  .li small { color: var(--muted); font-size: 15px; }
+  .li .p { font-family: "Sora"; font-weight: 700; font-size: 19px; white-space: nowrap; }
+  .li.total { border-bottom: 0; border-top: 2px solid var(--lemon); margin-top: -1px; }
+  .li.total b { font-size: 22px; } .li.total .p { color: var(--lemon); font-size: 24px; font-weight: 800; }
+
+  /* Targets */
+  .targets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+  .big { font-family: "Sora"; font-weight: 800; font-size: clamp(34px, 4vw, 48px); color: var(--lemon); line-height: 1; margin-bottom: 12px; letter-spacing: -0.03em; }
+
+  /* Proof */
+  .proof { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-top: 36px; }
+  .logo { border-radius: 22px; display: grid; place-items: center; padding: 24px; min-height: 180px; }
+  .logo.l { background: #fff; } .logo.d { background: radial-gradient(400px 200px at 50% 40%, #16305c, #0b0f17); border: 1px solid var(--line); }
+  .logo img { max-height: 130px; }
+  .toast { background: #fff; color: #0d1f3c; border-radius: 22px; padding: 24px; box-shadow: 0 0 0 3px var(--lemon), 0 0 50px rgba(223,255,60,.22); }
+  .toast .r { font-size: 14px; color: #5b6676; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .toast .r i { width: 10px; height: 10px; border-radius: 50%; background: #2bb24c; }
+  .toast b { display: block; font-family: "Sora"; font-size: 26px; margin: 8px 0; }
+  .toast span { font-size: 15px; color: #3b4a60; }
+
+  /* CTA */
+  .cta { background: var(--lemon); color: #0b0f17; border-radius: 30px; padding: 56px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+  .cta h2 { margin: 0 0 14px; }
+  .cta p { font-size: 18px; }
+  .cta ol { list-style: none; display: grid; gap: 16px; counter-reset: s; }
+  .cta li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; font-weight: 600; font-size: 17px; }
+  .cta li::before { content: counter(s); width: 40px; height: 40px; border-radius: 50%; background: #0b0f17; color: var(--lemon); display: grid; place-items: center; font-family: "Sora"; font-weight: 700; }
+  footer { padding: 30px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+  footer img { height: 18px; opacity: .8; }
+
+  @media (max-width: 960px) {
+    .top nav { display: none; }
+    .today, .targets, .proof, .menu { grid-template-columns: 1fr; }
+    .goals, .adgrid, .cta { grid-template-columns: 1fr; }
+    .tl { grid-template-columns: 1fr 1fr; row-gap: 26px; } .tl::before { display: none; }
+    section { padding: 72px 0; }
+    .cta { padding: 34px 26px; gap: 28px; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .hero { padding: 56px 0 70px; }
+    .fact { max-width: none; }
+    .goal, .card { padding: 24px; }
+    .week { grid-template-columns: repeat(4, 1fr); }
+    .tl { grid-template-columns: 1fr; }
+    .pkg { padding: 4px 20px; }
+    .li { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="g"><img src="assets/geeks-logo.png" alt="Geeks2all" /></div>
+  <nav><a href="#growth">Growth areas</a><a href="#content">Content</a><a href="#partner">Partner support</a><a href="#package">Package</a></nav>
+  <a class="btn" href="#meet">Let's meet</a>
+</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Prepared for Geeks2all · Adelaide</p>
+    <h1>Geeks2all, growing on <em>your own name.</em></h1>
+    <p class="lede">A plan built around your business: your goals, your team and your customers. We've mapped where Geeks2all can grow, and we'll work beside you as a partner to get there.</p>
+    <div class="facts">
+      <div class="fact"><b>A$20–30</b><span>target cost per booked job by day 90</span></div>
+      <div class="fact"><b>Then scale</b><span>more budget on what works, so we grow together</span></div>
+      <div class="fact"><b>~100 jobs / mo</b><span>12-month goal from your own customers</span></div>
+    </div>
+    <div class="by">A growth plan by <img src="assets/nb-wordmark.svg" alt="Neboolyte" /></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Where you are today</p>
+    <h2>Great technicians. A brand that deserves to be found.</h2>
+    <div class="today">
+      <div class="card"><div class="n">01</div><h3>Strong service, real skill</h3><p>Home, business and remote IT support, with fair prices and technicians customers trust.</p></div>
+      <div class="card"><div class="n">02</div><h3>Much of the work arrives under another name</h3><p>Retail partner jobs keep the team busy, but they build someone else's brand, not yours.</p></div>
+      <div class="card"><div class="n">03</div><h3>Online, customers find others first</h3><p>When someone nearby searches for help or asks AI, Geeks2all is hard to find.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="growth">
+  <div class="wrap">
+    <p class="eyebrow">Your seven growth areas</p>
+    <h2>Where Geeks2all can grow, and how we help.</h2>
+    <p class="lede">Each area starts with what you want for the business. Under it is what we bring as your partner.</p>
+    <div class="goals">
+      <div class="goal"><div class="hd"><span class="num">1</span><h3>Win your own customers</h3></div><p>More home, seniors and remote jobs booked under the Geeks2all name.</p><p class="hw">How we help</p><ul class="chips"><li>Service pages that sell</li><li>Google and Meta ads</li><li>Offers that convert</li><li>Referral program</li></ul></div>
+      <div class="goal"><div class="hd"><span class="num">2</span><h3>Grow business clients</h3></div><p>Offices and small businesses on monthly support plans: steady, recurring income.</p><p class="hw">How we help</p><ul class="chips"><li>Monthly plan design</li><li>LinkedIn and business outreach</li><li>Partnerships: real estate, aged care, schools</li><li>Business landing pages</li></ul></div>
+      <div class="goal"><div class="hd"><span class="num">3</span><h3>Be found first</h3></div><p>Top of Google, Maps and AI answers when Adelaide needs IT help.</p><p class="hw">How we help</p><ul class="chips"><li>Website rebuild</li><li>SEO and Google Maps</li><li>AI search visibility</li><li>Google Business Profile</li></ul></div>
+      <div class="goal"><div class="hd"><span class="num">4</span><h3>Never miss a job</h3></div><p>Every call, message and after-hours enquiry answered, booked and followed up.</p><p class="hw">How we help</p><ul class="chips"><li>Yesko AI receptionist</li><li>Online booking</li><li>Missed-call text-back</li><li>Reminders and review requests</li></ul></div>
+      <div class="goal"><div class="hd"><span class="num">5</span><h3>Build a bigger team</h3></div><p>Hire, train and roster technicians as the work grows, without the admin.</p><p class="hw">How we help</p><ul class="chips"><li>HRM: hiring and onboarding</li><li>Rosters and leave</li><li>Technician dispatch and job app</li><li>Training material</li></ul></div>
+      <div class="goal"><div class="hd"><span class="num">6</span><h3>Know your numbers</h3></div><p>See what each job costs to win and where the profit is, every week.</p><p class="hw">How we help</p><ul class="chips"><li>Live dashboard</li><li>Cost per booked job</li><li>Profit by suburb and service</li><li>Monthly planning session</li></ul></div>
+      <div class="goal"><div class="hd"><span class="num">7</span><h3>Stand out as a brand</h3></div><p>A clear, trusted name that customers remember and recommend.</p><p class="hw">How we help</p><ul class="chips"><li>Brand refresh</li><li>Weekly reels and posts</li><li>Customer stories</li><li>Email and SMS campaigns</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="content" class="adsec">
+  <div class="wrap adgrid">
+    <div>
+      <p class="eyebrow l">Made for Geeks2all already</p>
+      <h2>Every week: 3 reels and 7 posts, made for you.</h2>
+      <p class="lede">We create and edit everything from your job footage plus AI: fixes, before-and-afters, tips, offers and reviews. We test them, then put the budget behind the ones that book jobs.</p>
+      <div class="week" aria-label="A typical week of content">
+        <div class="day"><b>Mon</b><i class="r">Reel</i><i class="s">Post</i></div>
+        <div class="day"><b>Tue</b><i class="s">Post</i></div>
+        <div class="day"><b>Wed</b><i class="r">Reel</i><i class="s">Post</i></div>
+        <div class="day"><b>Thu</b><i class="s">Post</i></div>
+        <div class="day"><b>Fri</b><i class="r">Reel</i><i class="s">Post</i></div>
+        <div class="day"><b>Sat</b><i class="s">Post</i></div>
+        <div class="day"><b>Sun</b><i class="s">Post</i></div>
+      </div>
+    </div>
+    <div>
+      <div class="ads">
+        <div><div class="ad"><video src="assets/ad-1-rescue.mp4" poster="assets/ad-1-rescue.jpg" controls playsinline preload="none"></video></div><p class="adcap"><b>"9 pm rescue"</b>For home customers</p></div>
+        <div><div class="ad"><video src="assets/ad-2-acrobatic-cafe.mp4" poster="assets/ad-2-acrobatic-cafe.jpg" controls playsinline preload="none"></video></div><p class="adcap"><b>"Back in business"</b>For small businesses</p></div>
+      </div>
+      <p class="note">Tap to play, with sound. Both are AI-animated dramatisations, not real jobs.</p>
+    </div>
+  </div>
+</section>
+
+<section id="partner">
+  <div class="wrap">
+    <p class="eyebrow l">Everything a partner can do for you</p>
+    <h2>One partner for every part of the growth.</h2>
+    <p class="lede">Choose what Geeks2all needs now and add more as you grow. Your package is built around you, so anything here can be part of it. We'll also keep you ahead of where the market is going, and guide you on how to act on it.</p>
+    <div class="menu">
+      <div class="card"><h3>Getting found</h3><ul class="chips"><li>Website and service pages</li><li>SEO and Google Maps</li><li>AI search visibility</li><li>Google and Meta ads</li><li>Social media management</li><li>3 reels + 7 posts every week</li></ul></div>
+      <div class="card"><h3>Turning enquiries into jobs</h3><ul class="chips"><li>Yesko AI receptionist</li><li>Online booking</li><li>Missed-call text-back</li><li>Quotes and reminders</li><li>Review requests</li><li>Email and SMS campaigns</li><li>Referral program</li></ul></div>
+      <div class="card"><h3>Winning business clients</h3><ul class="chips"><li>Monthly support plan design</li><li>LinkedIn and business outreach</li><li>Partnership programs</li><li>Tender and proposal support</li></ul></div>
+      <div class="card"><h3>Running the business</h3><ul class="chips"><li>CRM set-up and support</li><li>HRM: hiring, onboarding, rosters</li><li>Technician dispatch and job app</li><li>Customer portal</li><li>Invoicing automation</li></ul></div>
+      <div class="card"><h3>Planning ahead</h3><ul class="chips"><li>Market and trend guidance</li><li>Pricing and offer strategy</li><li>Competitor watch</li><li>Live dashboard</li><li>Monthly planning sessions</li></ul></div>
+      <div class="card"><h3>Built for you</h3><ul class="chips"><li>Custom software</li><li>Workflow automation</li><li>AI tools for your team</li><li>Staff training</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Your first 90 days</p>
+    <h2>Live in weeks, proven in 90 days.</h2>
+    <div class="tl">
+      <div class="ph"><p class="w">Weeks 1–2</p><h3>Build</h3><p>Website and service pages, Maps clean-up, Yesko on your 1300 number, CRM and HRM set-up, tracking.</p></div>
+      <div class="ph"><p class="w">Weeks 3–4</p><h3>Launch</h3><p>Google and Meta ads go live, weekly content starts, follow-ups switched on.</p></div>
+      <div class="ph"><p class="w">Month 2</p><h3>Test</h3><p>Several ads and offers run side by side. We keep the ones that book jobs cheapest.</p></div>
+      <div class="ph"><p class="w">Month 3</p><h3>Scale what's proven</h3><p>Budget moves to the winners. We review the cost per booked job together.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="package">
+  <div class="wrap">
+    <p class="eyebrow">Your custom package</p>
+    <h2>Built for Geeks2all, around what you need.</h2>
+    <div class="pkg">
+      <div class="li"><div><b>Lead machine</b><small>Website and service pages, Maps, AI search, Google and Meta ads, Yesko AI receptionist, follow-ups, dashboard, monthly testing</small></div><div class="p">Included</div></div>
+      <div class="li"><div><b>Content engine</b><small>3 reels and 7 static posts every week, from your footage plus AI</small></div><div class="p">Included</div></div>
+      <div class="li"><div><b>CRM and HRM</b><small>Set up for an IT repair team, shaped after a 30-minute walkthrough of how you work</small></div><div class="p">Your choice</div></div>
+      <div class="li"><div><b>Anything else you need</b><small>Any support from the partner menu, added when it suits you</small></div><div class="p">Your choice</div></div>
+      <div class="li"><div><b>Ad spend</b><small>Paid straight to Google and Meta, so you always control the budget</small></div><div class="p">You set it</div></div>
+      <div class="li total"><div><b>Pricing</b><small>We'll walk through the numbers together at our meeting, built around what you choose.</small></div><div class="p">At the meeting</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">What success looks like</p>
+    <h2>Targets we measure together.</h2>
+    <div class="targets">
+      <div class="card"><div class="big">A$20–30</div><p>Cost per booked job by day 90, once the winning ads are found.</p></div>
+      <div class="card"><div class="big">Then scale</div><p>More budget on what works, so we grow Geeks2all big together.</p></div>
+      <div class="card"><div class="big">~100 / month</div><p>Booked jobs from your own customers, the 12-month goal.</p></div>
+    </div>
+    <p class="note">Targets, not guarantees. Results depend on ad spend, capacity and the market; the dashboard shows the real numbers every month.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Work by our team</p>
+    <h2>We've grown local businesses before.</h2>
+    <div class="proof">
+      <div class="logo l"><img src="assets/monsoor.png" alt="Monsoor Motors" /></div>
+      <div class="logo d"><img src="assets/aureus.png" alt="Aureus Detailing" /></div>
+      <div class="toast"><div class="r"><i></i>Monsoor Motors · 6 Dec 2026</div><b>Another car sold</b><span>From organic reach. Website, content and growth by our team.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="meet" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Let's sit down for 30 minutes.</h2>
+        <p>We're in Adelaide too. Let's talk about where you want Geeks2all to be and what's in the way. We work as your growth partner, not just another supplier, and we only win when Geeks2all grows.</p>
+        <p style="margin-top:12px">We believe IT support in Adelaide has strong demand and few local businesses marketing it well, so there's real room to lead.</p>
+      </div>
+      <ol>
+        <li>A 30-minute meeting in Adelaide, in person or by phone: your goals, services, suburbs and capacity.</li>
+        <li>You choose what goes in your package.</li>
+        <li>We start building. Ads go live in weeks 3–4.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Prepared by Neboolyte for Geeks2all · December 2026. Targets are estimates, not guarantees.</span><img src="assets/nb-wordmark.svg" alt="Neboolyte" /></div></footer>
+</body>
+</html>
